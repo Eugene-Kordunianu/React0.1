@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Problem1</title>
+   <title></title>
+   <!-- Підключаємо React -->
+   <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+   <!-- Підключаємо ReactDOM -->
+   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+   <!-- Babel для підтримки JSX -->
+   <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+   <!--Задача 1. Вводиться кількість пасажирів. Вивести:
+скільки потрібно автобусів (кожен автобус на 20 місць)
+скільки пляшок води (кожному пасажиру 2 пляшки)
+скільки бутербродів (кожному пасажиру 3 бутерброди)
+-->
+</head>
+
+<body>
+
+   <div id="root"></div>
+
+   <script type="text/babel">
+
+      function People() {
+         const [numPeople, setNumPeople] = React.useState(0)
+         const [objValue, setObjValue] = React.useState({
+            bas: 0,
+            water: 0,
+            sandwich: 0,
+         })
+
+         function calk(num){
+            // console.log(num);
+            
+            setNumPeople(num)
+            setObjValue({
+               // bas: num % 20 === 0 ? num/20: Math.floor(num/20)+1,
+               bas:  Math.ceil(num / 20),
+               water: num*2,
+               sandwich: num*3,
+            })
+         }
+         console.log(numPeople)
+         console.log(objValue)
+
+         return (
+            <div>
+               <label>
+                  Кількість людей
+                  <input
+                     type="number"
+                     onChange={(e) =>calk(Number(e.target.value)) }
+                  />
+               </label>
+               <hr/>
+               <div >Автобус - <span>{objValue.bas}</span></div>
+               <div >Вода -{objValue.water}</div>
+               <div >Бутерброд -{objValue.sandwich}</div>
+            </div>
+         )
+      }
+
+
+      //Головний компонент 
+      function App() {
+         return <People />
+      }
+      ReactDOM.render(<App />, document.getElementById('root'))
+   </script>
+</body>
+
+</html>
